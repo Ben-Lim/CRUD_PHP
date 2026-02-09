@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <style>
+      .title { font: bold 24px sans-serif; fill: #0070f3; }
+      .subtitle { font: 16px sans-serif; fill: #333; }
+      .box { fill: #ffffff; stroke: #0070f3; stroke-width: 2; }
+      .cloud { fill: #e3f2fd; stroke: #0070f3; stroke-width: 2; }
+      .db { fill: #fff9c4; stroke: #f57c00; stroke-width: 2; }
+      .label { font: 14px sans-serif; fill: #333; text-anchor: middle; }
+      .small-label { font: 12px sans-serif; fill: #666; text-anchor: middle; }
+      .arrow { stroke: #0070f3; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#0070f3" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="35" class="title" text-anchor="middle">PHP CRUD Application on SAP BTP</text>
+  <text x="400" y="55" class="subtitle" text-anchor="middle">Architecture Overview</text>
+  
+  <!-- User/Browser -->
+  <rect x="50" y="100" width="120" height="80" rx="5" class="box"/>
+  <text x="110" y="135" class="label">👤 User</text>
+  <text x="110" y="155" class="small-label">Web Browser</text>
+  
+  <!-- Internet Cloud -->
+  <ellipse cx="300" cy="140" rx="80" ry="50" class="cloud"/>
+  <text x="300" y="145" class="label">☁️ Internet</text>
+  
+  <!-- SAP BTP Cloud Foundry -->
+  <rect x="450" y="80" width="300" height="400" rx="10" class="cloud"/>
+  <text x="600" y="105" class="subtitle" text-anchor="middle">SAP BTP - Cloud Foundry</text>
+  
+  <!-- Application Container -->
+  <rect x="480" y="130" width="240" height="150" rx="5" class="box"/>
+  <text x="600" y="155" class="label">PHP Application</text>
+  <text x="600" y="175" class="small-label">• index.php (UI)</text>
+  <text x="600" y="195" class="small-label">• config.php</text>
+  <text x="600" y="215" class="small-label">• functions.php (CRUD)</text>
+  <text x="600" y="235" class="small-label">Apache + PHP 8.1</text>
+  <text x="600" y="260" class="small-label" style="fill: #0070f3;">256MB Memory</text>
+  
+  <!-- SQLite Database -->
+  <rect x="480" y="310" width="240" height="80" rx="5" class="db"/>
+  <text x="600" y="340" class="label">🗄️ SQLite Database</text>
+  <text x="600" y="360" class="small-label">employees.db</text>
+  <text x="600" y="380" class="small-label">Ephemeral Storage</text>
+  
+  <!-- Buildpack -->
+  <rect x="480" y="410" width="110" height="50" rx="5" style="fill: #f5f5f5; stroke: #666; stroke-width: 1;"/>
+  <text x="535" y="432" class="small-label">PHP Buildpack</text>
+  <text x="535" y="448" class="small-label" style="font-size: 10px;">Auto-configured</text>
+  
+  <!-- Router -->
+  <rect x="610" y="410" width="110" height="50" rx="5" style="fill: #f5f5f5; stroke: #666; stroke-width: 1;"/>
+  <text x="665" y="432" class="small-label">GoRouter</text>
+  <text x="665" y="448" class="small-label" style="font-size: 10px;">Load Balancer</text>
+  
+  <!-- Arrows -->
+  <!-- User to Internet -->
+  <path d="M 170 140 L 220 140" class="arrow"/>
+  <text x="195" y="130" class="small-label">HTTPS</text>
+  
+  <!-- Internet to SAP BTP -->
+  <path d="M 380 140 L 450 140" class="arrow"/>
+  
+  <!-- Router to App -->
+  <path d="M 665 410 L 665 280" class="arrow" style="marker-end: url(#arrowhead); marker-start: url(#arrowhead);"/>
+  
+  <!-- App to Database -->
+  <path d="M 600 280 L 600 310" class="arrow"/>
+  <text x="630" y="300" class="small-label">PDO</text>
+  
+  <!-- Deployment Flow -->
+  <rect x="50" y="350" width="350" height="200" rx="10" style="fill: #fff9c4; stroke: #f57c00; stroke-width: 2;"/>
+  <text x="225" y="375" class="subtitle" text-anchor="middle">Deployment Process</text>
+  
+  <text x="70" y="405" class="small-label" text-anchor="start">1. Developer runs: cf push</text>
+  <text x="70" y="430" class="small-label" text-anchor="start">2. CF CLI uploads application files</text>
+  <text x="70" y="455" class="small-label" text-anchor="start">3. Buildpack detects PHP app</text>
+  <text x="70" y="480" class="small-label" text-anchor="start">4. Buildpack installs PHP 8.1 + extensions</text>
+  <text x="70" y="505" class="small-label" text-anchor="start">5. Application starts on Cloud Foundry</text>
+  <text x="70" y="530" class="small-label" text-anchor="start">6. Route assigned and app is accessible</text>
+  
+  <!-- Deployment arrow -->
+  <path d="M 400 450 L 450 280" class="arrow" style="stroke-dasharray: 5,5;"/>
+  <text x="410" y="360" class="small-label" style="fill: #f57c00;">cf push</text>
+  
+  <!-- Features box -->
+  <rect x="50" y="240" width="170" height="90" rx="5" style="fill: #e8f5e9; stroke: #4caf50; stroke-width: 2;"/>
+  <text x="135" y="260" class="label">✨ Features</text>
+  <text x="70" y="280" class="small-label" text-anchor="start">• Create Employee</text>
+  <text x="70" y="300" class="small-label" text-anchor="start">• Read/List Employees</text>
+  <text x="70" y="320" class="small-label" text-anchor="start">• Update Employee</text>
+</svg>

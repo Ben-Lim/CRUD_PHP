@@ -1,0 +1,16 @@
+{
+    "name": "sap/php-crud-app",
+    "description": "PHP CRUD Application for SAP BTP",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    },
+    "require-dev": {},
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "PHP_VERSION": "{BP_PHP_VERSION}",
+    "WEBDIR": ".",
+    "PHP_EXTENSIONS": ["pdo", "pdo_mysql", "mysqli", "mbstring"],
+    "COMPOSER_INSTALL_OPTIONS": ["--no-dev"]
+}

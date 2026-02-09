@@ -1,0 +1,12 @@
+---
+applications:
+- name: php-crud-app
+  memory: 256M
+  instances: 1
+  buildpacks:
+    - php_buildpack
+  services:
+    - my-mysql-db
+  env:
+    BP_PHP_VERSION: 8.2.x
+    BP_PHP_WEB_DIR: .
